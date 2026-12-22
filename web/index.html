@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>osu! Raw Replay Telemetry Engine</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">C++20 · liblzma · Polars · Parquet · DuckDB</span>
+        <h1>osu! Raw Replay Telemetry Engine</h1>
+        <p class="subtitle">
+          Binary <code>.osr</code> stream decoding with mod speed normalization, spawn-frame guarding,
+          and columnar DuckDB analytics.
+        </p>
+      </div>
+      <div class="meta-pill" id="generated-at">Loading snapshot…</div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">Replays Decoded</span>
+        <strong class="kpi-value" id="kpi-decoded">—</strong>
+        <span class="kpi-sub" id="kpi-silver">Silver joined: —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Rejected / Unmatched</span>
+        <strong class="kpi-value warn" id="kpi-unmatched">—</strong>
+        <span class="kpi-sub" id="kpi-corrupted">Corrupted: —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">C++20 Throughput</span>
+        <strong class="kpi-value accent" id="kpi-cpp-rps">—</strong>
+        <span class="kpi-sub" id="kpi-cpp-time">Decode time: —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">C++ vs Python Speedup</span>
+        <strong class="kpi-value good" id="kpi-speedup">—</strong>
+        <span class="kpi-sub" id="kpi-outliers">Profile outliers: —</span>
+      </article>
+    </section>
+
+    <main class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <h2>Rank Tier Mechanics</h2>
+          <p>Tap-interval std dev (ms) and p95 cursor velocity (px/s) across global rank tiers.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-rank-tiers"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Mod Kinematics (vs. NM)</h2>
+          <p>Real-time cursor velocity and tap-interval variance normalized by mod speed multiplier.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-mod-kinematics"></canvas>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <div class="card-header row-between">
+          <div>
+            <h2>C++20 vs. Pure-Python Decode Benchmark</h2>
+            <p>Batch throughput (replays/sec) and total decode duration across the local replay corpus.</p>
+          </div>
+          <span class="speedup-pill" id="benchmark-pill">Awaiting benchmark</span>
+        </div>
+        <div class="chart-wrap chart-wrap-short">
+          <canvas id="chart-benchmark"></canvas>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <div class="card-header">
+          <h2>Telemetry Profile Outliers</h2>
+          <div class="disclaimer-box" id="disclaimer-box">
+            <strong>Disclaimer:</strong> Outliers below represent behavioral and hardware profile anomalies
+            (rapid-trigger keyboards, tablets, custom polling rates, or offline setups) — <em>not</em> cheat verdicts.
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="outlier-search" placeholder="Search replay file, player, or mod…" aria-label="Search outliers">
+          <select id="outlier-tier" aria-label="Filter by rank tier">
+            <option value="">All Rank Tiers</option>
+            <option value="Top 1k">Top 1k</option>
+            <option value="1k-10k">1k-10k</option>
+            <option value="10k-50k">10k-50k</option>
+            <option value="50k+">50k+</option>
+            <option value="Unranked">Unranked</option>
+          </select>
+          <select id="outlier-flag" aria-label="Filter by profile flag">
+            <option value="">All Profile Flags</option>
+            <option value="uniform_hold_profile">uniform_hold_profile</option>
+            <option value="compressed_frame_dt_profile">compressed_frame_dt_profile</option>
+            <option value="cursor_teleport_profile">cursor_teleport_profile</option>
+            <option value="extreme_tap_consistency_profile">extreme_tap_consistency_profile</option>
+          </select>
+          <span class="count-chip" id="outlier-count">0 rows</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Replay</th>
+                <th>Player</th>
+                <th>Tier</th>
+                <th>Mods</th>
+                <th>Score</th>
+                <th>Median dt</th>
+                <th>Hold Std</th>
+                <th>Tap Std</th>
+                <th>Teleports</th>
+                <th>Profile Flags</th>
+              </tr>
+            </thead>
+            <tbody id="outliers-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      osu! Raw Replay Telemetry Engine · Static presentation layer ready for offline viewing or GitHub Pages / Vercel.
+    </footer>
+  </div>
+</body>
+</html>

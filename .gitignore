@@ -1,0 +1,42 @@
+# Python / tooling caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+
+# C++ / CMake / MSVC build artifacts
+build/
+_skbuild/
+dist/
+out/
+.vs/
+*.pyd
+*.so
+*.dll
+*.dylib
+*.lib
+*.exp
+*.pdb
+*.obj
+
+# Heavy data & regenerated artifacts (keep nested .gitkeep placeholders)
+data/bronze/*
+!data/bronze/.gitkeep
+!data/bronze/replays/
+data/bronze/replays/*
+!data/bronze/replays/.gitkeep
+data/silver/*
+!data/silver/.gitkeep
+data/warehouse/*
+!data/warehouse/.gitkeep
+outputs/marts/
+outputs/report.html
+
+# OS noise
+.DS_Store
+Thumbs.db

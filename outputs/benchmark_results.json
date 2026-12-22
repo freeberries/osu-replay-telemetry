@@ -1,0 +1,17 @@
+{
+  "measured_at_utc": "2026-12-22T14:18:59.259460+00:00",
+  "replay_count": 300,
+  "total_bytes": 15304142,
+  "cpp_decoded_ok": 300,
+  "python_decoded_ok": 300,
+  "cpp_seconds": 0.132661,
+  "python_seconds": 3.34986,
+  "cpp_replays_per_sec": 2261.4,
+  "python_replays_per_sec": 89.56,
+  "speedup_x": 25.25,
+  "full_corpus_count": 3000,
+  "full_corpus_bytes": 148562321,
+  "full_corpus_decoded_ok": 3000,
+  "full_corpus_cpp_seconds": 1.269544,
+  "full_corpus_cpp_replays_per_sec": 2363.05
+}
